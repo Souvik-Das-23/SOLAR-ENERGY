@@ -1,5 +1,5 @@
 import React from 'react'
-import { Filter, X, RotateCcw, Check, Sparkles } from 'lucide-react'
+import { Filter, X, RotateCcw, Check } from 'lucide-react'
 import { SHOP_CATEGORIES, SHOP_BRANDS } from '../../data/shopData'
 
 const PRICE_TIERS = [
@@ -41,16 +41,16 @@ export default function ShopFilterSidebar({
   onCloseMobile
 }) {
   return (
-    <aside className="space-y-8 text-neutral-300">
+    <aside className="space-y-6 text-[#252A27]">
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-white/10">
+      <div className="flex items-center justify-between pb-3.5 border-b border-[#E8EBE7]">
         <div className="flex items-center space-x-2">
-          <Filter className="w-4 h-4 text-gold-solar" />
-          <h3 className="text-sm font-mono tracking-widest uppercase text-white font-medium">
-            Filter System
+          <Filter className="w-4 h-4 text-[#245B45]" />
+          <h3 className="text-xs font-mono tracking-wider uppercase text-[#252A27] font-bold">
+            Filter Products
           </h3>
           {activeFilterCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-gold-solar text-neutral-950 text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#245B45] text-white text-[10px] font-mono font-bold">
               {activeFilterCount}
             </span>
           )}
@@ -59,7 +59,7 @@ export default function ShopFilterSidebar({
         {activeFilterCount > 0 && (
           <button
             onClick={onResetFilters}
-            className="text-xs text-gold-solar hover:text-amber-200 flex items-center space-x-1 font-mono transition-colors"
+            className="text-xs text-[#245B45] hover:underline flex items-center space-x-1 font-mono"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Reset</span>
@@ -69,7 +69,7 @@ export default function ShopFilterSidebar({
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="md:hidden p-1.5 rounded-lg text-neutral-400 hover:text-white"
+            className="lg:hidden p-1 rounded-lg text-[#737A74] hover:text-[#252A27]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,17 +77,17 @@ export default function ShopFilterSidebar({
       </div>
 
       {/* 1. Category Filter */}
-      <div className="space-y-3">
-        <span className="text-xs font-mono uppercase tracking-widest text-white/90 block font-medium">
-          Category
+      <div className="space-y-2.5">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#252A27] font-bold block">
+          Equipment Category
         </span>
-        <div className="space-y-1.5 text-xs">
+        <div className="space-y-1 text-xs">
           <button
             onClick={() => onSelectCategory('All')}
             className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between transition-colors ${
               selectedCategory === 'All'
-                ? 'bg-forest-brand text-white font-medium border border-gold-solar/40 shadow-sm'
-                : 'hover:bg-white/5 text-neutral-300'
+                ? 'bg-[#EBF2EE] text-[#245B45] font-semibold border border-[#D4E3DA]'
+                : 'hover:bg-[#F8F9F6] text-[#252A27]'
             }`}
           >
             <span>All Solutions</span>
@@ -99,12 +99,12 @@ export default function ShopFilterSidebar({
               onClick={() => onSelectCategory(cat.name)}
               className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between transition-colors ${
                 selectedCategory === cat.name
-                  ? 'bg-forest-brand text-white font-medium border border-gold-solar/40 shadow-sm'
-                  : 'hover:bg-white/5 text-neutral-300'
+                  ? 'bg-[#EBF2EE] text-[#245B45] font-semibold border border-[#D4E3DA]'
+                  : 'hover:bg-[#F8F9F6] text-[#252A27]'
               }`}
             >
               <span>{cat.name}</span>
-              <span className="text-[10px] font-mono text-neutral-400">
+              <span className="text-[10px] font-mono text-[#737A74]">
                 ({cat.count})
               </span>
             </button>
@@ -113,9 +113,9 @@ export default function ShopFilterSidebar({
       </div>
 
       {/* 2. Brand Filter */}
-      <div className="space-y-3 pt-2">
-        <span className="text-xs font-mono uppercase tracking-widest text-white/90 block font-medium">
-          Brand
+      <div className="space-y-2.5 pt-2 border-t border-[#E8EBE7]">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#252A27] font-bold block">
+          Manufacturer Brand
         </span>
         <div className="space-y-2 text-xs">
           {SHOP_BRANDS.map((brand) => {
@@ -123,7 +123,7 @@ export default function ShopFilterSidebar({
             return (
               <label
                 key={brand}
-                className="flex items-center space-x-2.5 cursor-pointer hover:text-white transition-colors"
+                className="flex items-center space-x-2.5 cursor-pointer hover:text-[#245B45] transition-colors"
               >
                 <input
                   type="checkbox"
@@ -134,13 +134,13 @@ export default function ShopFilterSidebar({
                 <div
                   className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                     isChecked
-                      ? 'bg-gold-solar border-gold-solar text-black'
-                      : 'border-white/20 bg-white/5 hover:border-white/40'
+                      ? 'bg-[#245B45] border-[#245B45] text-white'
+                      : 'border-[#D9DED8] bg-white hover:border-[#245B45]'
                   }`}
                 >
                   {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                 </div>
-                <span className={isChecked ? 'text-white font-medium' : 'text-neutral-300'}>
+                <span className={isChecked ? 'text-[#245B45] font-semibold' : 'text-[#252A27]'}>
                   {brand}
                 </span>
               </label>
@@ -150,19 +150,19 @@ export default function ShopFilterSidebar({
       </div>
 
       {/* 3. Price Range Filter */}
-      <div className="space-y-3 pt-2">
-        <span className="text-xs font-mono uppercase tracking-widest text-white/90 block font-medium">
+      <div className="space-y-2.5 pt-2 border-t border-[#E8EBE7]">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#252A27] font-bold block">
           Price Range (INR)
         </span>
-        <div className="space-y-1.5 text-xs">
+        <div className="space-y-1 text-xs">
           {PRICE_TIERS.map((tier) => (
             <button
               key={tier.id}
               onClick={() => onSelectPriceTier(tier.id)}
               className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors ${
                 selectedPriceTier === tier.id
-                  ? 'bg-white/10 text-gold-solar font-medium'
-                  : 'hover:bg-white/5 text-neutral-300'
+                  ? 'bg-[#EBF2EE] text-[#245B45] font-semibold'
+                  : 'hover:bg-[#F8F9F6] text-[#737A74]'
               }`}
             >
               {tier.label}
@@ -172,19 +172,19 @@ export default function ShopFilterSidebar({
       </div>
 
       {/* 4. Wattage / Capacity Tier */}
-      <div className="space-y-3 pt-2">
-        <span className="text-xs font-mono uppercase tracking-widest text-white/90 block font-medium">
-          Capacity Tier
+      <div className="space-y-2.5 pt-2 border-t border-[#E8EBE7]">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#252A27] font-bold block">
+          Rated Capacity
         </span>
-        <div className="space-y-1.5 text-xs">
+        <div className="space-y-1 text-xs">
           {WATTAGE_TIERS.map((tier) => (
             <button
               key={tier.id}
               onClick={() => onSelectWattageTier(tier.id)}
               className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors ${
                 selectedWattageTier === tier.id
-                  ? 'bg-white/10 text-gold-solar font-medium'
-                  : 'hover:bg-white/5 text-neutral-300'
+                  ? 'bg-[#EBF2EE] text-[#245B45] font-semibold'
+                  : 'hover:bg-[#F8F9F6] text-[#737A74]'
               }`}
             >
               {tier.label}
@@ -194,19 +194,19 @@ export default function ShopFilterSidebar({
       </div>
 
       {/* 5. Availability Status */}
-      <div className="space-y-3 pt-2">
-        <span className="text-xs font-mono uppercase tracking-widest text-white/90 block font-medium">
-          Availability Status
+      <div className="space-y-2.5 pt-2 border-t border-[#E8EBE7]">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#252A27] font-bold block">
+          Stock Status
         </span>
-        <div className="space-y-1.5 text-xs">
+        <div className="space-y-1 text-xs">
           {AVAILABILITY_OPTIONS.map((status) => (
             <button
               key={status}
               onClick={() => onSelectAvailability(status)}
               className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors ${
                 selectedAvailability === status
-                  ? 'bg-white/10 text-emerald-400 font-medium'
-                  : 'hover:bg-white/5 text-neutral-300'
+                  ? 'bg-[#EBF2EE] text-[#245B45] font-semibold'
+                  : 'hover:bg-[#F8F9F6] text-[#737A74]'
               }`}
             >
               {status === 'All' ? 'All Inventory' : status}
@@ -217,10 +217,10 @@ export default function ShopFilterSidebar({
 
       {/* Apply Button on Mobile */}
       {onCloseMobile && (
-        <div className="pt-4">
+        <div className="pt-4 border-t border-[#E8EBE7]">
           <button
             onClick={onCloseMobile}
-            className="w-full py-3 rounded-lg bg-gold-solar text-black font-semibold text-xs tracking-wide shadow-lg shadow-gold-solar/20"
+            className="w-full py-3 rounded-lg bg-[#245B45] text-white font-semibold text-xs tracking-wider uppercase shadow-sm"
           >
             Apply Filters
           </button>

@@ -38,12 +38,12 @@ export default function BuyNowModal({ orderData, onClose }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-xl bg-[#FAF8F5] border border-[#DDD6C8] rounded-2xl p-6 sm:p-8 z-10 shadow-2xl overflow-hidden my-auto text-[#202722]"
+          className="relative w-full max-w-xl bg-[#FFFFFF] border border-[#E8EBE7] rounded-2xl p-6 sm:p-8 z-10 shadow-2xl overflow-hidden my-auto text-[#252A27]"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full text-[#8E94A0] hover:text-[#153D32] bg-white border border-[#DDD6C8] transition-colors"
+            className="absolute top-5 right-5 p-2 rounded-full text-[#737A74] hover:text-[#245B45] bg-white border border-[#E8EBE7] transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -51,29 +51,29 @@ export default function BuyNowModal({ orderData, onClose }) {
 
           <div className="space-y-6">
             <div className="space-y-1">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#153D32] font-semibold">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#245B45] font-semibold">
                 Direct Hardware Acquisition (Demo)
               </span>
-              <h2 className="text-2xl font-light text-[#153D32]">
+              <h2 className="text-2xl font-light text-[#245B45]">
                 Order Summary & Logistics
               </h2>
             </div>
 
             {/* Configured Item Preview */}
-            <div className="p-4 rounded-xl bg-white border border-[#DDD6C8] flex gap-4 items-center">
+            <div className="p-4 rounded-xl bg-white border border-[#E8EBE7] flex gap-4 items-center">
               <img
                 src={orderData.image}
                 alt={orderData.name}
-                className="w-20 h-20 rounded-lg object-cover bg-neutral-100 border border-[#DDD6C8] shrink-0"
+                className="w-20 h-20 rounded-lg object-cover bg-neutral-100 border border-[#E8EBE7] shrink-0"
               />
               <div className="flex-1 min-w-0 space-y-1">
-                <span className="text-[10px] font-mono uppercase text-[#E9B949] font-semibold">
+                <span className="text-[10px] font-mono uppercase text-[#E8B94B] font-semibold">
                   {orderData.brand}
                 </span>
-                <h4 className="text-sm font-semibold text-[#153D32] truncate">
+                <h4 className="text-sm font-semibold text-[#245B45] truncate">
                   {orderData.name}
                 </h4>
-                <div className="text-xs text-[#556058] flex flex-wrap gap-2">
+                <div className="text-xs text-[#737A74] flex flex-wrap gap-2">
                   <span>Capacity: {orderData.configuredWattage}</span>
                   <span>•</span>
                   <span>Finish: {orderData.configuredVariant}</span>
@@ -85,7 +85,7 @@ export default function BuyNowModal({ orderData, onClose }) {
 
             {/* Pincode Logistics Checker */}
             <form onSubmit={handleCheckPincode} className="space-y-2">
-              <label className="text-xs font-mono uppercase text-[#153D32] font-semibold block">
+              <label className="text-xs font-mono uppercase text-[#245B45] font-semibold block">
                 Delivery Pincode Verification
               </label>
               <div className="flex gap-2">
@@ -94,12 +94,12 @@ export default function BuyNowModal({ orderData, onClose }) {
                   maxLength={6}
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
-                  className="flex-1 bg-white border border-[#DDD6C8] rounded-xl px-4 py-2.5 text-xs text-[#202722] font-mono focus:outline-none focus:border-[#153D32]"
+                  className="flex-1 bg-white border border-[#E8EBE7] rounded-xl px-4 py-2.5 text-xs text-[#252A27] font-mono focus:outline-none focus:border-[#245B45]"
                 />
                 <button
                   type="submit"
                   disabled={isCheckingPincode}
-                  className="px-4 py-2.5 rounded-xl bg-[#153D32] text-white text-xs font-medium hover:bg-[#1E4D40] transition-colors"
+                  className="px-4 py-2.5 rounded-xl bg-[#245B45] text-white text-xs font-medium hover:bg-[#1e4d3a] transition-colors"
                 >
                   {isCheckingPincode ? 'Checking...' : 'Check'}
                 </button>
@@ -111,29 +111,29 @@ export default function BuyNowModal({ orderData, onClose }) {
             </form>
 
             {/* Cost Breakdown */}
-            <div className="p-4 rounded-xl bg-white border border-[#DDD6C8] space-y-2 text-xs">
-              <div className="flex justify-between text-[#556058]">
+            <div className="p-4 rounded-xl bg-white border border-[#E8EBE7] space-y-2 text-xs">
+              <div className="flex justify-between text-[#737A74]">
                 <span>Unit Base Price</span>
                 <span className="font-mono">₹{orderData.priceINR?.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between text-[#556058]">
+              <div className="flex justify-between text-[#737A74]">
                 <span>Configured Quantity</span>
                 <span className="font-mono">× {orderData.configuredQuantity || 1}</span>
               </div>
-              <div className="flex justify-between text-[#556058]">
+              <div className="flex justify-between text-[#737A74]">
                 <span>Transit Insurance & GST</span>
                 <span className="text-emerald-700 font-mono">Included</span>
               </div>
-              <div className="pt-2 border-t border-[#DDD6C8] flex justify-between text-base font-semibold text-[#153D32]">
+              <div className="pt-2 border-t border-[#E8EBE7] flex justify-between text-base font-semibold text-[#245B45]">
                 <span>Payable Total</span>
-                <span className="font-sans text-xl text-[#153D32]">
+                <span className="font-sans text-xl text-[#245B45]">
                   ₹{totalPrice.toLocaleString('en-IN')}
                 </span>
               </div>
             </div>
 
             {/* Phase 04 Status Notice */}
-            <div className="p-3.5 rounded-xl bg-[#E9B949]/15 border border-[#E9B949]/30 text-xs text-[#7A570E] leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-[#E8B94B]/15 border border-[#E8B94B]/30 text-xs text-[#7A570E] leading-relaxed">
               <span className="font-semibold block mb-0.5">Phase 04 Notice:</span>
               This is a frontend demonstration interaction. Payment gateway and backend processing are omitted according to task guidelines.
             </div>
@@ -142,7 +142,7 @@ export default function BuyNowModal({ orderData, onClose }) {
             <div className="flex gap-3">
               <button
                 onClick={onClose}
-                className="w-1/3 py-3 rounded-xl border border-[#DDD6C8] text-[#556058] hover:bg-white text-xs font-medium transition-colors"
+                className="w-1/3 py-3 rounded-xl border border-[#E8EBE7] text-[#737A74] hover:bg-white text-xs font-medium transition-colors"
               >
                 Close
               </button>
@@ -151,10 +151,10 @@ export default function BuyNowModal({ orderData, onClose }) {
                   alert(`Phase 04 Demo: Your specification request for ${orderData.name} (Qty: ${orderData.configuredQuantity || 1}, Total: ₹${totalPrice.toLocaleString('en-IN')}) has been registered!`)
                   onClose()
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#153D32] hover:bg-[#1E4D40] text-white text-xs font-semibold tracking-wide flex items-center justify-center space-x-2 shadow-lg transition-colors"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#245B45] hover:bg-[#1e4d3a] text-white text-xs font-semibold tracking-wide flex items-center justify-center space-x-2 shadow-lg transition-colors"
               >
                 <span>Confirm Architectural Specification</span>
-                <ArrowRight className="w-4 h-4 text-[#E9B949]" />
+                <ArrowRight className="w-4 h-4 text-[#E8B94B]" />
               </button>
             </div>
           </div>

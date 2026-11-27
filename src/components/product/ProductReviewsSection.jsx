@@ -48,32 +48,32 @@ export default function ProductReviewsSection({ product }) {
     <section id="reviews-section" className="space-y-10 pt-4">
       {/* Header */}
       <div className="space-y-2">
-        <span className="text-xs font-mono uppercase tracking-widest text-[#153D32] font-semibold">
+        <span className="text-xs font-mono uppercase tracking-widest text-[#245B45] font-semibold">
           Customer Endorsements
         </span>
-        <h2 className="text-2xl sm:text-3xl font-light text-[#153D32]">
+        <h2 className="text-2xl sm:text-3xl font-light text-[#245B45]">
           Verified Reviews & Ratings
         </h2>
       </div>
 
       {/* Rating Summary & Distribution Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center p-6 sm:p-8 rounded-2xl bg-white border border-[#DDD6C8] shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center p-6 sm:p-8 rounded-2xl bg-white border border-[#E8EBE7] shadow-sm">
         {/* Left: Overall Score (4 cols) */}
-        <div className="md:col-span-4 text-center md:text-left space-y-2 border-b md:border-b-0 md:border-r border-[#DDD6C8] pb-6 md:pb-0 md:pr-8">
-          <div className="text-5xl sm:text-6xl font-light text-[#153D32] font-sans">
+        <div className="md:col-span-4 text-center md:text-left space-y-2 border-b md:border-b-0 md:border-r border-[#E8EBE7] pb-6 md:pb-0 md:pr-8">
+          <div className="text-5xl sm:text-6xl font-light text-[#245B45] font-sans">
             {product.rating}
           </div>
-          <div className="flex items-center justify-center md:justify-start space-x-1 text-[#E9B949]">
+          <div className="flex items-center justify-center md:justify-start space-x-1 text-[#E8B94B]">
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
                 className={`w-5 h-5 ${
-                  i < Math.floor(product.rating) ? 'fill-current text-[#E9B949]' : 'text-neutral-300'
+                  i < Math.floor(product.rating) ? 'fill-current text-[#E8B94B]' : 'text-neutral-300'
                 }`}
               />
             ))}
           </div>
-          <p className="text-xs text-[#556058] font-mono">
+          <p className="text-xs text-[#737A74] font-mono">
             Based on {product.reviewsCount} customer reviews across India
           </p>
         </div>
@@ -81,15 +81,15 @@ export default function ProductReviewsSection({ product }) {
         {/* Right: Distribution Bars (8 cols) */}
         <div className="md:col-span-8 space-y-2.5">
           {distribution.map((item) => (
-            <div key={item.stars} className="flex items-center space-x-3 text-xs font-mono text-[#556058]">
-              <span className="w-12 text-right text-[#153D32] font-medium">{item.stars} Star</span>
+            <div key={item.stars} className="flex items-center space-x-3 text-xs font-mono text-[#737A74]">
+              <span className="w-12 text-right text-[#245B45] font-medium">{item.stars} Star</span>
               <div className="flex-1 h-2 rounded-full bg-[#ECE8DF] overflow-hidden">
                 <div
-                  className="h-full bg-[#153D32] rounded-full transition-all duration-700"
+                  className="h-full bg-[#245B45] rounded-full transition-all duration-700"
                   style={{ width: `${item.percentage}%` }}
                 />
               </div>
-              <span className="w-10 text-right text-[#8E94A0]">{item.percentage}%</span>
+              <span className="w-10 text-right text-[#737A74]">{item.percentage}%</span>
             </div>
           ))}
         </div>
@@ -100,7 +100,7 @@ export default function ProductReviewsSection({ product }) {
         
         {/* Existing Reviews Column (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <h3 className="text-base font-semibold text-[#153D32] uppercase tracking-wider font-mono text-xs">
+          <h3 className="text-base font-semibold text-[#245B45] uppercase tracking-wider font-mono text-xs">
             Recent Client Testimonials ({reviewsList.length})
           </h3>
 
@@ -108,24 +108,24 @@ export default function ProductReviewsSection({ product }) {
             {reviewsList.map((rev) => (
               <div
                 key={rev.id}
-                className="p-6 rounded-2xl bg-white border border-[#DDD6C8] shadow-sm space-y-3"
+                className="p-6 rounded-2xl bg-white border border-[#E8EBE7] shadow-sm space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center space-x-1 text-[#E9B949]">
+                  <div className="flex items-center space-x-1 text-[#E8B94B]">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         className={`w-4 h-4 ${
-                          i < rev.rating ? 'fill-current text-[#E9B949]' : 'text-neutral-300'
+                          i < rev.rating ? 'fill-current text-[#E8B94B]' : 'text-neutral-300'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-xs font-mono text-[#8E94A0]">{rev.date}</span>
+                  <span className="text-xs font-mono text-[#737A74]">{rev.date}</span>
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold text-[#153D32]">
+                  <h4 className="text-sm font-semibold text-[#245B45]">
                     {rev.title}
                   </h4>
                   <p className="text-xs text-[#404D44] font-light leading-relaxed mt-1.5">
@@ -133,16 +133,16 @@ export default function ProductReviewsSection({ product }) {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#DDD6C8] flex items-center justify-between text-xs text-[#556058]">
+                <div className="pt-3 border-t border-[#E8EBE7] flex items-center justify-between text-xs text-[#737A74]">
                   <div className="flex items-center space-x-1.5">
-                    <span className="font-medium text-[#153D32]">{rev.author}</span>
-                    <span className="text-[#8E94A0]">({rev.location})</span>
+                    <span className="font-medium text-[#245B45]">{rev.author}</span>
+                    <span className="text-[#737A74]">({rev.location})</span>
                     <span className="inline-flex items-center gap-0.5 text-emerald-700 font-mono text-[10px]">
                       <CheckCircle className="w-3 h-3 text-emerald-600" />
                       Verified
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#8E94A0] hidden sm:inline">
+                  <span className="font-mono text-[10px] text-[#737A74] hidden sm:inline">
                     {rev.system}
                   </span>
                 </div>
@@ -152,12 +152,12 @@ export default function ProductReviewsSection({ product }) {
         </div>
 
         {/* Review Submission UI Demo (5 cols) */}
-        <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-[#FAF8F5] border border-[#DDD6C8] shadow-sm space-y-4">
+        <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E8EBE7] shadow-sm space-y-4">
           <div className="space-y-1">
-            <h3 className="text-base font-semibold text-[#153D32]">
+            <h3 className="text-base font-semibold text-[#245B45]">
               Share Your Installation Experience
             </h3>
-            <p className="text-xs text-[#556058] font-light">
+            <p className="text-xs text-[#737A74] font-light">
               Submit an architectural review to guide prospective clean energy adopters.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function ProductReviewsSection({ product }) {
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             {/* Interactive Star Picker */}
             <div className="space-y-1.5">
-              <label className="font-mono uppercase text-[#153D32] font-semibold block text-[11px]">
+              <label className="font-mono uppercase text-[#245B45] font-semibold block text-[11px]">
                 Your Rating
               </label>
               <div className="flex items-center space-x-1">
@@ -176,19 +176,19 @@ export default function ProductReviewsSection({ product }) {
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
                     onClick={() => setNewRating(star)}
-                    className="p-1 text-[#E9B949] hover:scale-110 transition-transform"
+                    className="p-1 text-[#E8B94B] hover:scale-110 transition-transform"
                     aria-label={`Rate ${star} stars`}
                   >
                     <Star
                       className={`w-6 h-6 ${
                         (hoverRating || newRating) >= star
-                          ? 'fill-current text-[#E9B949]'
-                          : 'text-[#DDD6C8]'
+                          ? 'fill-current text-[#E8B94B]'
+                          : 'text-[#E8EBE7]'
                       }`}
                     />
                   </button>
                 ))}
-                <span className="font-mono text-xs text-[#153D32] ml-2">
+                <span className="font-mono text-xs text-[#245B45] ml-2">
                   {newRating} / 5 Stars
                 </span>
               </div>
@@ -196,7 +196,7 @@ export default function ProductReviewsSection({ product }) {
 
             {/* Author Name */}
             <div className="space-y-1">
-              <label className="font-mono uppercase text-[#153D32] font-semibold block text-[11px]">
+              <label className="font-mono uppercase text-[#245B45] font-semibold block text-[11px]">
                 Name & City
               </label>
               <input
@@ -205,13 +205,13 @@ export default function ProductReviewsSection({ product }) {
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 required
-                className="w-full bg-white border border-[#DDD6C8] rounded-xl px-3.5 py-2.5 text-xs text-[#202722] focus:outline-none focus:border-[#153D32]"
+                className="w-full bg-white border border-[#E8EBE7] rounded-xl px-3.5 py-2.5 text-xs text-[#252A27] focus:outline-none focus:border-[#245B45]"
               />
             </div>
 
             {/* Title */}
             <div className="space-y-1">
-              <label className="font-mono uppercase text-[#153D32] font-semibold block text-[11px]">
+              <label className="font-mono uppercase text-[#245B45] font-semibold block text-[11px]">
                 Review Headline
               </label>
               <input
@@ -219,13 +219,13 @@ export default function ProductReviewsSection({ product }) {
                 placeholder="e.g. Outstanding build quality and high generation yield"
                 value={reviewTitle}
                 onChange={(e) => setReviewTitle(e.target.value)}
-                className="w-full bg-white border border-[#DDD6C8] rounded-xl px-3.5 py-2.5 text-xs text-[#202722] focus:outline-none focus:border-[#153D32]"
+                className="w-full bg-white border border-[#E8EBE7] rounded-xl px-3.5 py-2.5 text-xs text-[#252A27] focus:outline-none focus:border-[#245B45]"
               />
             </div>
 
             {/* Comment */}
             <div className="space-y-1">
-              <label className="font-mono uppercase text-[#153D32] font-semibold block text-[11px]">
+              <label className="font-mono uppercase text-[#245B45] font-semibold block text-[11px]">
                 Detailed Review
               </label>
               <textarea
@@ -234,15 +234,15 @@ export default function ProductReviewsSection({ product }) {
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 required
-                className="w-full bg-white border border-[#DDD6C8] rounded-xl p-3.5 text-xs text-[#202722] focus:outline-none focus:border-[#153D32]"
+                className="w-full bg-white border border-[#E8EBE7] rounded-xl p-3.5 text-xs text-[#252A27] focus:outline-none focus:border-[#245B45]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 px-5 rounded-xl bg-[#153D32] hover:bg-[#1E4D40] text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center space-x-2 shadow-md transition-colors"
+              className="w-full py-3 px-5 rounded-xl bg-[#245B45] hover:bg-[#1e4d3a] text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center space-x-2 shadow-md transition-colors"
             >
-              <Send className="w-3.5 h-3.5 text-[#E9B949]" />
+              <Send className="w-3.5 h-3.5 text-[#E8B94B]" />
               <span>Submit Review (Demo)</span>
             </button>
 

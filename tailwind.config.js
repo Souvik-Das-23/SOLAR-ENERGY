@@ -7,73 +7,57 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          forest: '#153D32',
-          ivory: '#F7F6F0',
-          gold: '#E9B949',
-          charcoal: '#202722',
-        },
-        forest: {
-          950: '#06100B',
-          900: '#0B1B14',
-          850: '#0F241B',
-          800: '#142F23',
-          brand: '#153D32',
-          700: '#1C3E30',
-          600: '#265341',
-          500: '#347259',
-        },
-        ivory: {
-          50: '#FAF8F5',
-          100: '#F7F6F0',
-          200: '#ECE5D8',
-          300: '#DFD5C2',
-          DEFAULT: '#F7F6F0',
-          scrolled: 'rgba(247, 246, 240, 0.95)',
-        },
-        gold: {
-          300: '#FCD34D',
-          400: '#FBBF24',
-          solar: '#E9B949',
-          500: '#E9B949',
-          600: '#D97706',
-          glow: 'rgba(233, 185, 73, 0.20)',
-        },
-        charcoal: {
-          DEFAULT: '#202722',
-          deep: '#151A16',
-          surface: '#242C26',
-          border: 'rgba(255, 255, 255, 0.08)'
-        },
         solar: {
-          dark: '#0A0B0D',
-          charcoal: '#121417',
-          surface: '#1A1D23',
-          muted: '#8E94A0',
-          border: 'rgba(255, 255, 255, 0.08)',
-          amber: {
-            DEFAULT: '#E9B949',
-            hover: '#D97706',
-            light: '#FEF3C7',
-            glow: 'rgba(233, 185, 73, 0.15)'
+          bg: '#FFFFFF',
+          secondary: '#F8F9F6',
+          green: {
+            DEFAULT: '#245B45',
+            hover: '#1D4A38',
+            dark: '#173B2D',
+            light: '#EBF2EE',
+            border: '#D4E3DA',
           },
-          warmWhite: '#F8F9FA',
-          cream: '#F7F6F0',
-          sand: '#ECE5D8'
+          yellow: {
+            DEFAULT: '#E8B94B',
+            hover: '#D6A539',
+            light: '#FEF8EC',
+            glow: 'rgba(232, 185, 75, 0.20)',
+          },
+          text: {
+            DEFAULT: '#252A27',
+            secondary: '#737A74',
+            muted: '#9FA5A0',
+          },
+          border: {
+            DEFAULT: '#E8EBE7',
+            darker: '#D9DED8',
+            light: '#F0F2EF',
+          }
+        },
+        // Direct shortcuts for prompt colors
+        shop: {
+          primary: '#245B45',
+          accent: '#E8B94B',
+          bg: '#FFFFFF',
+          surface: '#F8F9F6',
+          text: '#252A27',
+          muted: '#737A74',
+          border: '#E8EBE7',
         }
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        display: ['Playfair Display', 'Cinzel', 'serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
-      letterSpacing: {
-        widest: '.2em',
-        ultra: '.28em'
+      boxShadow: {
+        'card': '0 2px 10px rgba(37, 42, 39, 0.04)',
+        'card-hover': '0 10px 25px -4px rgba(37, 42, 39, 0.08), 0 4px 10px -2px rgba(37, 42, 39, 0.03)',
+        'dropdown': '0 12px 30px -4px rgba(37, 42, 39, 0.12)',
+        'soft': '0 4px 20px -2px rgba(37, 42, 39, 0.05)',
       },
       transitionTimingFunction: {
         'luxury': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'luxury-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
       }
     },
   },

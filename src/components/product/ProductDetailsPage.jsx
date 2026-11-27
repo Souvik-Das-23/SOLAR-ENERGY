@@ -38,41 +38,41 @@ export default function ProductDetailsPage({
   }, [rawProduct])
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#202722] pt-28 pb-32">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#252A27] pt-28 pb-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16">
         
         {/* Minimal Breadcrumb Navigation & Back to Shop */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-          <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-[#6A786E]">
+          <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-[#737A74]">
             <button
               onClick={onNavigateHome}
-              className="hover:text-[#153D32] transition-colors uppercase tracking-wider"
+              className="hover:text-[#245B45] transition-colors uppercase tracking-wider"
             >
               Home
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8E94A0]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#A5ADA7]" />
             <button
               onClick={onNavigateShop}
-              className="hover:text-[#153D32] transition-colors uppercase tracking-wider"
+              className="hover:text-[#245B45] transition-colors uppercase tracking-wider"
             >
               Shop
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8E94A0]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#A5ADA7]" />
             <button
               onClick={onNavigateShop}
-              className="hover:text-[#153D32] transition-colors uppercase tracking-wider hidden sm:inline"
+              className="hover:text-[#245B45] transition-colors uppercase tracking-wider hidden sm:inline"
             >
               {product.category}
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8E94A0] hidden sm:inline" />
-            <span className="text-[#153D32] font-semibold uppercase tracking-wider truncate max-w-[200px] sm:max-w-[320px]">
+            <ChevronRight className="w-3.5 h-3.5 text-[#A5ADA7] hidden sm:inline" />
+            <span className="text-[#245B45] font-semibold uppercase tracking-wider truncate max-w-[200px] sm:max-w-[320px]">
               {product.name}
             </span>
           </nav>
 
           <button
             onClick={onNavigateShop}
-            className="flex items-center space-x-1.5 text-[#153D32] hover:text-[#0B1B14] font-medium tracking-wide uppercase transition-colors"
+            className="flex items-center space-x-1.5 text-[#245B45] hover:text-[#174030] font-semibold tracking-wide uppercase transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Products</span>
@@ -102,29 +102,29 @@ export default function ProductDetailsPage({
         </div>
 
         {/* 2. In-Depth Tabbed Description & Technical Specifications */}
-        <div className="pt-8 border-t border-[#DDD6C8]">
+        <div className="pt-8 border-t border-[#E8EBE7]">
           <ProductDescriptionTabs product={product} />
         </div>
 
         {/* 3. Verified Customer Reviews & Rating Distribution */}
-        <div className="pt-8 border-t border-[#DDD6C8]">
+        <div className="pt-8 border-t border-[#E8EBE7]">
           <ProductReviewsSection product={product} />
         </div>
 
         {/* 4. Related Products Section */}
-        <div className="pt-12 border-t border-[#DDD6C8] space-y-8">
+        <div className="pt-12 border-t border-[#E8EBE7] space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#153D32] font-semibold">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#245B45] font-semibold">
                 Synchronized Hardware
               </span>
-              <h2 className="text-2xl sm:text-3xl font-light text-[#153D32]">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#252A27]">
                 Related Energy Solutions
               </h2>
             </div>
             <button
               onClick={onNavigateShop}
-              className="text-xs font-mono text-[#153D32] hover:text-[#0B1B14] font-semibold uppercase tracking-wider"
+              className="text-xs font-mono text-[#245B45] hover:text-[#174030] font-semibold uppercase tracking-wider"
             >
               View Full Catalog &rarr;
             </button>

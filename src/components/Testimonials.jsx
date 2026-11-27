@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Star, ChevronLeft, ChevronRight, CheckCircle2, Quote } from 'lucide-react'
 import { TESTIMONIALS } from '../data/solarData'
 
 export default function Testimonials() {
@@ -17,105 +16,71 @@ export default function Testimonials() {
   const current = TESTIMONIALS[currentIndex]
 
   return (
-    <section id="testimonials" className="py-24 lg:py-36 relative bg-[#0C0E12] border-t border-white/[0.06] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header with Fade-Up */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
-        >
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              <span className="text-[11px] font-mono tracking-widest uppercase text-neutral-400">
-                Client Experiences
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-white font-sans">
-              Trusted by creators.
+    <section className="py-16 sm:py-20 bg-[#F8F9F6] border-b border-[#E8EBE7]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#245B45] font-bold">
+              Real Customer Feedback
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#252A27]">
+              Trusted by Homeowners & Installers
             </h2>
           </div>
-          <div className="flex items-center space-x-3">
-            <motion.button
-              whileTap={{ scale: 0.94 }}
-              whileHover={{ scale: 1.05 }}
+
+          <div className="flex items-center space-x-2">
+            <button
               onClick={prevTestimonial}
-              type="button"
-              aria-label="Previous testimonial"
-              className="p-3 rounded-full border border-white/10 hover:border-white/30 text-neutral-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] transition-colors"
+              className="p-2 rounded-lg border border-[#E8EBE7] bg-[#FFFFFF] hover:bg-[#F0F2EF] text-[#252A27] transition-colors"
+              aria-label="Previous review"
             >
               <ChevronLeft className="w-4 h-4" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.94 }}
-              whileHover={{ scale: 1.05 }}
+            </button>
+            <button
               onClick={nextTestimonial}
-              type="button"
-              aria-label="Next testimonial"
-              className="p-3 rounded-full border border-white/10 hover:border-white/30 text-neutral-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] transition-colors"
+              className="p-2 rounded-lg border border-[#E8EBE7] bg-[#FFFFFF] hover:bg-[#F0F2EF] text-[#252A27] transition-colors"
+              aria-label="Next review"
             >
               <ChevronRight className="w-4 h-4" />
-            </motion.button>
+            </button>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Editorial Testimonial Carousel Frame with Viewport Fade-Up */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-2xl bg-gradient-to-b from-[#141820] to-[#0E1015] border border-white/10 p-8 sm:p-12 lg:p-16 shadow-2xl shadow-black/80"
-        >
-          <Quote className="w-12 h-12 text-amber-500/20 mb-8" />
+        {/* Testimonial Card */}
+        <div className="p-8 sm:p-12 rounded-2xl bg-[#FFFFFF] border border-[#E8EBE7] shadow-sm space-y-6 max-w-4xl">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center text-[#E8B94B]">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-4 h-4 fill-current text-[#E8B94B]" />
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#245B45] bg-[#EBF2EE] px-2.5 py-0.5 rounded-full font-medium">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#245B45]" />
+              Verified Solar Buyer
+            </span>
+          </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-8"
-            >
-              <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-light text-white leading-relaxed font-sans max-w-4xl">
-                “{current.quote}”
-              </blockquote>
+          <blockquote className="text-lg sm:text-xl text-[#252A27] font-normal leading-relaxed">
+            "{current.quote}"
+          </blockquote>
 
-              <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div className="text-base sm:text-lg font-medium text-white">
-                    {current.author}
-                  </div>
-                  <div className="text-xs sm:text-sm text-neutral-400 font-light">
-                    {current.title} • {current.location}
-                  </div>
-                </div>
-
-                <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-amber-300">
-                  <span>System: {current.system}</span>
-                </div>
+          <div className="pt-4 border-t border-[#E8EBE7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="font-bold text-[#252A27] text-sm">
+                {current.author}
               </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Dots Indicator with Smooth Layout Animation */}
-          <div className="flex items-center space-x-2 mt-10">
-            {TESTIMONIALS.map((item, idx) => (
-              <button
-                key={item.id}
-                onClick={() => setCurrentIndex(idx)}
-                aria-label={`Jump to review ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-400 ease-luxury ${
-                  currentIndex === idx ? 'w-8 bg-amber-400' : 'w-2 bg-white/20 hover:bg-white/40'
-                }`}
-              />
-            ))}
+              <div className="text-xs text-[#737A74]">
+                {current.location}
+              </div>
+            </div>
+            <div className="text-xs font-mono text-[#245B45] font-semibold">
+              {current.system}
+            </div>
           </div>
-        </motion.div>
+        </div>
+
       </div>
     </section>
   )

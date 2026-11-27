@@ -20,7 +20,7 @@ export default function ProductGallery({ images = [], productName = '', brand = 
     <div className="space-y-4">
       {/* Main Large Visual Frame */}
       <div
-        className="relative h-[380px] sm:h-[480px] lg:h-[520px] rounded-2xl overflow-hidden bg-[#ECE8DF] border border-[#DDD6C8] shadow-lg group cursor-crosshair flex items-center justify-center"
+        className="relative h-[380px] sm:h-[480px] lg:h-[520px] rounded-2xl overflow-hidden bg-[#ECE8DF] border border-[#E8EBE7] shadow-lg group cursor-crosshair flex items-center justify-center"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
@@ -45,18 +45,18 @@ export default function ProductGallery({ images = [], productName = '', brand = 
         {/* Badges Overlay */}
         <div className="absolute top-4 left-4 flex flex-col gap-2 z-10 pointer-events-none">
           {discountPercent > 0 && (
-            <span className="px-3 py-1 rounded bg-[#E9B949] text-neutral-950 text-xs font-mono font-bold tracking-wider uppercase shadow">
+            <span className="px-3 py-1 rounded bg-[#E8B94B] text-neutral-950 text-xs font-mono font-bold tracking-wider uppercase shadow">
               -{discountPercent}% OFF
             </span>
           )}
-          <span className="px-3 py-1 rounded bg-[#153D32] text-[#F7F6F0] text-[11px] font-mono tracking-wider uppercase border border-[#E9B949]/30">
+          <span className="px-3 py-1 rounded bg-[#245B45] text-[#F7F6F0] text-[11px] font-mono tracking-wider uppercase border border-[#E8B94B]/30">
             {brand}
           </span>
         </div>
 
         {/* Zoom Hint Indicator */}
         <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none">
-          <ZoomIn className="w-3.5 h-3.5 text-[#E9B949]" />
+          <ZoomIn className="w-3.5 h-3.5 text-[#E8B94B]" />
           <span>Hover to Zoom</span>
         </div>
       </div>
@@ -71,8 +71,8 @@ export default function ProductGallery({ images = [], productName = '', brand = 
               onClick={() => setSelectedIndex(idx)}
               className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border-2 shrink-0 transition-all duration-300 ${
                 isSelected
-                  ? 'border-[#153D32] ring-2 ring-[#E9B949] shadow-md scale-102'
-                  : 'border-[#DDD6C8] hover:border-[#153D32]/50 opacity-70 hover:opacity-100'
+                  ? 'border-[#245B45] ring-2 ring-[#E8B94B] shadow-md scale-102'
+                  : 'border-[#E8EBE7] hover:border-[#245B45]/50 opacity-70 hover:opacity-100'
               }`}
             >
               <img
@@ -81,7 +81,7 @@ export default function ProductGallery({ images = [], productName = '', brand = 
                 className="w-full h-full object-cover object-center"
               />
               {isSelected && (
-                <div className="absolute inset-0 bg-[#153D32]/10 pointer-events-none" />
+                <div className="absolute inset-0 bg-[#245B45]/10 pointer-events-none" />
               )}
             </button>
           )

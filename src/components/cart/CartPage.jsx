@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
 
-export default function CartPage({ onNavigateHome, onNavigateShop }) {
+export default function CartPage({ onNavigateHome, onNavigateShop, onNavigateCheckout }) {
   const {
     cart,
     cartCount,
@@ -38,7 +38,6 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
     removePromoCode
   } = useCart()
 
-  const [checkoutModalOpen, setCheckoutModalOpen] = useState(false)
   const [couponInput, setCouponInput] = useState('')
 
   const handleApplyCoupon = (e) => {
@@ -46,41 +45,47 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
     applyPromoCode(couponInput)
   }
 
+  const handleProceedToCheckout = () => {
+    if (onNavigateCheckout) {
+      onNavigateCheckout()
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#202722] pt-28 pb-32">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#252A27] pt-28 pb-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
         
         {/* Minimal Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs font-mono text-[#6A786E]">
+        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs font-mono text-[#737A74]">
           <button
             onClick={onNavigateHome}
-            className="hover:text-[#153D32] transition-colors uppercase tracking-wider"
+            className="hover:text-[#245B45] transition-colors uppercase tracking-wider"
           >
             Home
           </button>
-          <ChevronRight className="w-3.5 h-3.5 text-[#8E94A0]" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#A5ADA7]" />
           <button
             onClick={onNavigateShop}
-            className="hover:text-[#153D32] transition-colors uppercase tracking-wider"
+            className="hover:text-[#245B45] transition-colors uppercase tracking-wider"
           >
             Shop
           </button>
-          <ChevronRight className="w-3.5 h-3.5 text-[#8E94A0]" />
-          <span className="text-[#153D32] font-semibold uppercase tracking-wider">
+          <ChevronRight className="w-3.5 h-3.5 text-[#A5ADA7]" />
+          <span className="text-[#245B45] font-semibold uppercase tracking-wider">
             Shopping Bag
           </span>
         </nav>
 
         {/* Editorial Heading */}
         <div className="space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#153D32] font-semibold bg-[#153D32]/10 px-3 py-1 rounded-full inline-block">
-            Architectural Hardware Manifest
+          <span className="text-xs font-mono uppercase tracking-widest text-[#245B45] font-semibold bg-[#245B45]/10 px-3 py-1 rounded-full inline-block">
+            Hardware Manifest
           </span>
-          <h1 className="text-4xl sm:text-5xl font-light tracking-tight text-[#153D32] font-sans">
+          <h1 className="text-4xl sm:text-5xl font-light tracking-tight text-[#252A27] font-sans">
             Your Shopping Bag
           </h1>
-          <p className="text-sm text-[#556058] font-light">
-            Review your selected photovoltaic hardware, storage units, and balance of system components.
+          <p className="text-sm text-[#737A74]">
+            Review your selected solar panels, inverters, storage batteries, and complete turnkey kits.
           </p>
         </div>
 
@@ -89,199 +94,187 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="py-24 text-center rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-14 space-y-6 max-w-2xl mx-auto shadow-sm"
+            className="py-24 text-center rounded-3xl bg-[#F8F9F6] border border-[#E8EBE7] p-8 sm:p-14 space-y-6 max-w-2xl mx-auto shadow-sm"
           >
-            <div className="relative w-24 h-24 mx-auto rounded-full bg-[#153D32]/10 border border-[#E9B949]/40 flex items-center justify-center">
-              <Sun className="w-12 h-12 text-[#E9B949] stroke-[1.5]" />
-              <div className="absolute inset-0 rounded-full blur-xl bg-[#E9B949]/20" />
+            <div className="relative w-24 h-24 mx-auto rounded-full bg-white border border-[#E8EBE7] flex items-center justify-center">
+              <Sun className="w-12 h-12 text-[#E8B94B]" />
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-light text-[#153D32] font-sans">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#252A27] font-sans">
                 Your bag is waiting.
               </h2>
-              <p className="text-sm text-[#556058] font-light max-w-md mx-auto leading-relaxed">
-                Discover high-yield photovoltaic modules, smart inverters, and modular energy banks to begin your clean energy transition.
+              <p className="text-xs sm:text-sm text-[#737A74] max-w-md mx-auto">
+                Explore high-efficiency solar modules, hybrid inverters, and lithium solar batteries engineered for Indian residential rooftops.
               </p>
             </div>
 
-            <div className="pt-2">
-              <button
-                onClick={onNavigateShop}
-                className="px-8 py-3.5 rounded-xl bg-[#153D32] hover:bg-[#1E4D40] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-lg shadow-[#153D32]/20 inline-flex items-center space-x-2"
-              >
-                <span>Explore Products</span>
-                <ArrowRight className="w-4 h-4 text-[#E9B949]" />
-              </button>
-            </div>
+            <button
+              onClick={onNavigateShop}
+              className="px-8 py-4 rounded-xl bg-[#245B45] hover:bg-[#1e4d3a] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-sm"
+            >
+              Explore Solar Hardware
+            </button>
           </motion.div>
         ) : (
-          /* Main Cart Content: Products List + Sticky Order Summary */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          /* Main Cart Content Grid */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
-            {/* Left Products Table / List (8 cols) */}
-            <div className="lg:col-span-8 space-y-6">
-              
-              {/* Items Card List */}
-              <div className="rounded-2xl bg-white border border-[#DDD6C8] shadow-sm overflow-hidden divide-y divide-[#DDD6C8]">
-                {cart.map((item) => {
-                  const itemSubtotal = (item.priceINR || 0) * (item.quantity || 1)
-
-                  return (
-                    <motion.div
-                      layout
-                      key={item.cartItemId}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="p-5 sm:p-7 flex flex-col sm:flex-row gap-5 sm:items-center justify-between"
-                    >
-                      {/* Thumbnail & Info */}
-                      <div className="flex gap-4 items-start sm:items-center flex-1 min-w-0">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-neutral-100 border border-[#DDD6C8] shrink-0"
-                        />
-                        <div className="space-y-1 min-w-0 flex-1">
-                          <span className="text-[10px] font-mono uppercase text-[#E9B949] font-semibold tracking-wider block">
-                            {item.brand} • {item.category}
-                          </span>
-                          <h3 className="text-base font-medium text-[#153D32] truncate">
-                            {item.name}
-                          </h3>
-                          <div className="text-xs font-mono text-[#6A786E]">
-                            {item.configuredWattage} • {item.configuredVariant}
-                          </div>
-                          <div className="text-xs text-[#8E94A0] font-mono">
-                            Unit Price: ₹{item.priceINR?.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Quantity Selector & Item Subtotal */}
-                      <div className="flex items-center justify-between sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#DDD6C8]/60">
-                        {/* Quantity controls */}
-                        <div className="flex items-center border border-[#DDD6C8] rounded-xl bg-[#FAF8F5]">
-                          <button
-                            onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
-                            className="px-3 py-2 text-[#202722] hover:bg-[#EDE8DC] rounded-l-xl transition-colors"
-                            aria-label="Decrease quantity"
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
-                          <span className="px-3 font-mono text-xs font-semibold text-[#153D32]">
-                            {item.quantity}
-                          </span>
-                          <button
-                            onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                            className="px-3 py-2 text-[#202722] hover:bg-[#EDE8DC] rounded-r-xl transition-colors"
-                            aria-label="Increase quantity"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
-                        {/* Individual Item Subtotal */}
-                        <div className="text-right min-w-[5.5rem]">
-                          <div className="text-xs font-mono text-[#8E94A0]">Subtotal</div>
-                          <div className="text-base font-semibold text-[#153D32] font-sans">
-                            ₹{itemSubtotal.toLocaleString('en-IN')}
-                          </div>
-                        </div>
-
-                        {/* Remove Action */}
-                        <button
-                          onClick={() => removeFromCart(item.cartItemId)}
-                          className="p-2 text-[#8E94A0] hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
-                          aria-label="Remove item"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </motion.div>
-                  )
-                })}
-              </div>
-
-              {/* Bottom Actions: Continue Shopping & Clear All */}
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  onClick={onNavigateShop}
-                  className="flex items-center space-x-2 text-xs font-medium text-[#153D32] hover:text-[#0B1B14] uppercase tracking-wider transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Continue Shopping</span>
-                </button>
-
+            {/* Left Column: Item Manifest (8 cols) */}
+            <div className="lg:col-span-8 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E8EBE7]">
+                <span className="text-xs font-mono uppercase text-[#737A74]">
+                  {cartCount} {cartCount === 1 ? 'Hardware Item' : 'Hardware Items'}
+                </span>
                 <button
                   onClick={clearCart}
-                  className="text-xs font-mono text-[#8E94A0] hover:text-rose-600 transition-colors"
+                  className="text-xs font-mono text-[#737A74] hover:text-rose-600 transition-colors"
                 >
                   Clear Bag
                 </button>
               </div>
+
+              {/* Items List */}
+              <div className="space-y-4">
+                {cart.map((item) => (
+                  <motion.div
+                    layout
+                    key={item.cartItemId}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E8EBE7] shadow-sm flex flex-col sm:flex-row gap-5 items-start justify-between hover:border-[#245B45]/30 transition-colors"
+                  >
+                    {/* Thumbnail Image */}
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-[#F8F9F6] border border-[#E8EBE7] p-2 flex items-center justify-center shrink-0">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+
+                    {/* Product Details */}
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#245B45] bg-[#245B45]/10 px-2 py-0.5 rounded">
+                          {item.brand}
+                        </span>
+                        <span className="text-[10px] font-mono text-[#737A74]">
+                          {item.category}
+                        </span>
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-semibold text-[#252A27]">
+                        {item.name}
+                      </h3>
+
+                      <div className="text-xs font-mono text-[#737A74] flex flex-wrap gap-x-3 gap-y-1">
+                        <span>Config: <strong className="text-[#252A27]">{item.configuredWattage}</strong></span>
+                        <span>Tier: <strong className="text-[#252A27]">{item.configuredVariant}</strong></span>
+                      </div>
+
+                      <div className="text-xs font-mono text-[#737A74] pt-1">
+                        Unit Price: <span className="text-[#252A27] font-semibold">₹{item.priceINR.toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+
+                    {/* Quantity Controls & Item Subtotal */}
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E8EBE7]">
+                      <div className="text-right">
+                        <span className="text-base sm:text-lg font-bold text-[#252A27]">
+                          ₹{(item.priceINR * item.quantity).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center border border-[#E8EBE7] rounded-lg bg-[#F8F9F6] text-xs">
+                        <button
+                          onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                          className="p-2 text-[#737A74] hover:text-[#252A27] transition-colors"
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="px-3 font-mono font-bold text-xs text-[#252A27]">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
+                          className="p-2 text-[#737A74] hover:text-[#252A27] transition-colors"
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <button
+                        onClick={() => removeFromCart(item.cartItemId)}
+                        className="text-xs font-mono text-[#737A74] hover:text-rose-600 flex items-center space-x-1 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Continue Shopping Link */}
+              <div className="pt-4">
+                <button
+                  onClick={onNavigateShop}
+                  className="inline-flex items-center space-x-2 text-xs font-mono text-[#245B45] hover:underline font-semibold"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Continue Exploring Solar Hardware</span>
+                </button>
+              </div>
             </div>
 
-            {/* Right Sticky Order Summary (4 cols) */}
-            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              
-              <div className="rounded-2xl bg-white border border-[#DDD6C8] p-6 sm:p-7 shadow-sm space-y-6">
-                <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-4">
-                  <h2 className="text-lg font-medium text-[#153D32]">
-                    Order Summary
-                  </h2>
-                  <span className="text-xs font-mono text-[#6A786E]">
-                    {cartCount} items
-                  </span>
-                </div>
+            {/* Right Column: Order Summary (4 cols) */}
+            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#F8F9F6] border border-[#E8EBE7] shadow-sm space-y-6">
+                <h2 className="text-lg font-semibold text-[#252A27]">
+                  Order Summary
+                </h2>
 
                 {/* Calculation Rows */}
-                <div className="space-y-3 text-xs text-[#556058]">
-                  <div className="flex justify-between">
+                <div className="space-y-3 text-xs font-mono">
+                  <div className="flex justify-between text-[#737A74]">
                     <span>Hardware Subtotal</span>
-                    <span className="font-mono text-[#153D32] font-medium">
-                      ₹{subtotal.toLocaleString('en-IN')}
-                    </span>
+                    <span className="text-[#252A27] font-semibold">₹{subtotal.toLocaleString('en-IN')}</span>
                   </div>
 
-                  {totalDiscount > 0 && (
-                    <div className="flex justify-between text-emerald-700">
-                      <span>Total Savings & Grants</span>
-                      <span className="font-mono font-medium">
-                        -₹{totalDiscount.toLocaleString('en-IN')}
-                      </span>
+                  {catalogDiscount > 0 && (
+                    <div className="flex justify-between text-[#245B45]">
+                      <span>Brand Catalog Discount</span>
+                      <span>-₹{catalogDiscount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
 
-                  <div className="flex justify-between items-center">
-                    <span className="flex items-center gap-1">
-                      <Truck className="w-3.5 h-3.5 text-[#E9B949]" />
-                      <span>Estimated Delivery</span>
-                    </span>
-                    <span className="font-mono text-emerald-700 font-semibold">
-                      FREE Priority
-                    </span>
+                  {promoDiscount > 0 && (
+                    <div className="flex justify-between text-[#245B45]">
+                      <span>Voucher Promo ({appliedPromo})</span>
+                      <span>-₹{promoDiscount.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
+
+                  <div className="flex justify-between text-[#737A74]">
+                    <span>Insured Freight & Racking</span>
+                    <span className="text-[#245B45] font-semibold">FREE</span>
                   </div>
 
-                  <div className="flex justify-between">
-                    <span>GST (13.8% Included)</span>
-                    <span className="font-mono text-[#6A786E]">
-                      ₹{Math.round(subtotal * 0.138).toLocaleString('en-IN')}
-                    </span>
-                  </div>
-
-                  {/* Coupon Application */}
-                  <div className="pt-2">
+                  {/* Promo Code Box */}
+                  <div className="pt-2 border-t border-[#E8EBE7]">
                     {appliedPromo ? (
-                      <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-800">
-                        <div>
-                          <span className="font-semibold">{appliedPromo.code}</span>
-                          <span className="block text-[11px] text-emerald-600">{appliedPromo.label}</span>
-                        </div>
+                      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#245B45]/10 border border-[#245B45]/20 text-xs">
+                        <span className="font-mono text-[#245B45] flex items-center gap-1.5 font-semibold">
+                          <Tag className="w-3.5 h-3.5" />
+                          {appliedPromo} (Applied)
+                        </span>
                         <button
                           onClick={removePromoCode}
-                          className="text-xs text-emerald-700 hover:text-emerald-900 font-medium"
+                          className="text-xs text-[#737A74] hover:text-rose-600 font-mono"
                         >
                           Remove
                         </button>
@@ -294,11 +287,11 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
                             placeholder="Coupon (e.g. SOLAR5)"
                             value={couponInput}
                             onChange={(e) => setCouponInput(e.target.value)}
-                            className="flex-1 bg-[#FAF8F5] border border-[#DDD6C8] rounded-xl px-3 py-2 text-xs text-[#202722] font-mono focus:outline-none focus:border-[#153D32] uppercase"
+                            className="flex-1 bg-white border border-[#E8EBE7] rounded-xl px-3 py-2 text-xs text-[#252A27] font-mono focus:outline-none focus:border-[#245B45] uppercase"
                           />
                           <button
                             type="submit"
-                            className="px-4 py-2 rounded-xl bg-[#153D32] text-white text-xs font-medium hover:bg-[#1E4D40] transition-colors"
+                            className="px-4 py-2 rounded-xl bg-[#245B45] text-white text-xs font-semibold hover:bg-[#1e4d3a] transition-colors"
                           >
                             Apply
                           </button>
@@ -311,41 +304,41 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
                   </div>
 
                   {/* Total Amount Row */}
-                  <div className="pt-4 border-t border-[#DDD6C8] flex justify-between items-baseline text-base font-semibold text-[#153D32]">
+                  <div className="pt-4 border-t border-[#E8EBE7] flex justify-between items-baseline text-base font-semibold text-[#252A27]">
                     <span>Total Amount</span>
                     <div className="text-right">
-                      <span className="text-2xl font-sans text-[#153D32] font-semibold">
+                      <span className="text-2xl font-sans text-[#252A27] font-bold">
                         ₹{totalAmount.toLocaleString('en-IN')}
                       </span>
-                      <span className="block text-[10px] font-mono text-[#8E94A0] font-normal">
+                      <span className="block text-[10px] font-mono text-[#737A74] font-normal">
                         Includes GST & transit insurance
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Phase 05 Frontend Checkout Action */}
+                {/* Proceed to Checkout Action */}
                 <button
-                  onClick={() => setCheckoutModalOpen(true)}
-                  className="w-full py-4 rounded-xl bg-[#E9B949] hover:bg-[#DEAC3D] text-neutral-950 text-xs font-semibold tracking-wider uppercase shadow-lg shadow-[#E9B949]/20 flex items-center justify-center space-x-2 transition-all"
+                  onClick={handleProceedToCheckout}
+                  className="w-full py-4 rounded-xl bg-[#245B45] hover:bg-[#1e4d3a] text-white text-xs font-semibold tracking-wider uppercase shadow-md flex items-center justify-center space-x-2 transition-all"
                 >
-                  <span>Proceed to Quote Checkout (Demo)</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Proceed to Checkout</span>
+                  <ArrowRight className="w-4 h-4 text-[#E8B94B]" />
                 </button>
 
                 {/* Assurance Trust Badges */}
-                <div className="space-y-2 pt-2 border-t border-[#DDD6C8] text-xs text-[#556058]">
+                <div className="space-y-2 pt-2 border-t border-[#E8EBE7] text-xs text-[#737A74]">
                   <div className="flex items-center space-x-2">
-                    <ShieldCheck className="w-4 h-4 text-[#153D32] shrink-0" />
-                    <span>30-Year Performance Linear Guarantee</span>
+                    <ShieldCheck className="w-4 h-4 text-[#245B45] shrink-0" />
+                    <span>25-Year Performance Linear Guarantee</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Truck className="w-4 h-4 text-[#E9B949] shrink-0" />
-                    <span>Hydraulic Tailgate Pan-India Logistics</span>
+                    <Truck className="w-4 h-4 text-[#245B45] shrink-0" />
+                    <span>Secure Pan-India Logistics</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-4 h-4 text-[#153D32] shrink-0" />
-                    <span>DISCOM PM Surya Ghar Subsidy Ready</span>
+                    <Sparkles className="w-4 h-4 text-[#E8B94B] shrink-0" />
+                    <span>PM Surya Ghar Subsidy Ready</span>
                   </div>
                 </div>
 
@@ -356,63 +349,6 @@ export default function CartPage({ onNavigateHome, onNavigateShop }) {
         )}
 
       </div>
-
-      {/* Checkout Demo Modal */}
-      <AnimatePresence>
-        {checkoutModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setCheckoutModalOpen(false)}
-              className="fixed inset-0 bg-black/85 backdrop-blur-md"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-[#FAF8F5] border border-[#DDD6C8] rounded-2xl p-6 sm:p-8 z-10 shadow-2xl text-[#202722] space-y-6 my-auto"
-            >
-              <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-4">
-                <div className="flex items-center space-x-2">
-                  <Sun className="w-5 h-5 text-[#E9B949]" />
-                  <h3 className="text-lg font-medium text-[#153D32]">
-                    Architectural Order Quotation
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setCheckoutModalOpen(false)}
-                  className="p-1 rounded-full text-[#8E94A0] hover:text-[#153D32]"
-                >
-                  <ArrowRight className="w-5 h-5 rotate-45" />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-xs text-[#556058]">
-                <p>
-                  Your specification manifest of <strong className="text-[#153D32]">{cartCount} items</strong> amounting to <strong className="text-[#153D32]">₹{totalAmount.toLocaleString('en-IN')}</strong> has been pre-configured.
-                </p>
-                <div className="p-3.5 rounded-xl bg-[#E9B949]/15 border border-[#E9B949]/30 text-xs text-[#7A570E]">
-                  <strong className="block mb-0.5">Phase 05 Frontend Demo:</strong>
-                  Real payment gateway, database, and backend processing are omitted according to specifications.
-                </div>
-              </div>
-
-              <button
-                onClick={() => {
-                  alert('Phase 05 Demo: Your quote inquiry has been submitted! An engineer will review your irradiance profile.')
-                  setCheckoutModalOpen(false)
-                }}
-                className="w-full py-3.5 rounded-xl bg-[#153D32] text-white font-semibold text-xs tracking-wider uppercase hover:bg-[#1E4D40] transition-colors"
-              >
-                Submit Formal Inquiry
-              </button>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </div>
   )
 }

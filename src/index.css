@@ -5,28 +5,31 @@
 @layer base {
   html {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
+    background-color: #FFFFFF;
+    color: #252A27;
     scroll-behavior: smooth;
   }
 
   ::selection {
-    background-color: rgba(245, 158, 11, 0.25);
-    color: #FBBF24;
+    background-color: rgba(36, 91, 69, 0.15);
+    color: #245B45;
   }
 
-  /* Custom scrollbar */
+  /* Custom subtle clean scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0B0D;
+    background: #F8F9F6;
   }
   ::-webkit-scrollbar-thumb {
-    background: #232730;
+    background: #D9DED8;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3B4252;
+    background: #B8C0B7;
   }
 }
 
@@ -40,35 +43,36 @@
   }
 }
 
-/* Glassmorphism, Warm Ivory Navigation & Ambient Warmth Utilities */
-.glass-panel {
-  background: rgba(18, 20, 23, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+/* Light Sticky Navbar */
+.light-navbar-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E8EBE7;
+  box-shadow: 0 4px 20px -2px rgba(37, 42, 39, 0.04);
 }
 
-/* Warm ivory sticky navbar on scroll */
-.nav-scrolled-ivory {
-  background: rgba(247, 244, 238, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(215, 207, 192, 0.7);
-  box-shadow: 0 10px 30px -10px rgba(11, 27, 20, 0.08), 0 4px 12px -2px rgba(11, 27, 20, 0.04);
-}
-
-.subtle-sun-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.09) 0%, rgba(10, 11, 13, 0) 70%);
-}
-
-/* Image reveal mask */
-.image-reveal-wrapper {
+/* Clean Product Image Container on White/Light background */
+.product-image-canvas {
+  background-color: #F8F9F6;
+  border-radius: 0.75rem;
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Hardware accelerated transform smoothing */
-.smooth-transform {
-  will-change: transform;
-  transform: translateZ(0);
+/* Subtle border and shadow on cards */
+.light-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8EBE7;
+  box-shadow: 0 2px 10px rgba(37, 42, 39, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-card:hover {
+  border-color: #D4E3DA;
+  box-shadow: 0 10px 25px -4px rgba(37, 42, 39, 0.08), 0 4px 10px -2px rgba(37, 42, 39, 0.03);
+  transform: translateY(-2px);
 }

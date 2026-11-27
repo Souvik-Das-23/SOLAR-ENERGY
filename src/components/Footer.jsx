@@ -1,214 +1,171 @@
 import React from 'react'
-import { ArrowUp, Mail, Phone, MapPin, Globe, Linkedin, Instagram, Twitter, Youtube } from 'lucide-react'
-import { NAV_LINKS } from '../data/solarData'
+import { Sun, Phone, Mail, MapPin, ArrowUp, ShieldCheck, Truck, Award } from 'lucide-react'
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const handleNav = (view) => {
+    if (onNavigate) {
+      onNavigate(view)
+    } else {
+      window.location.hash = view
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <footer id="footer" className="bg-[#07080A] text-neutral-400 border-t border-white/10 pt-20 pb-12">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/[0.08]">
+    <footer id="footer" className="bg-[#FFFFFF] text-[#252A27] border-t border-[#E8EBE7] pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        {/* Main Footer Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#E8EBE7]">
           
-          {/* Brand Info & Mission (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center space-x-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-4 h-4 text-amber-400"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="12" r="3.5" />
-                  <path d="M12 2v2" />
-                  <path d="M12 20v2" />
-                  <path d="m4.93 4.93 1.41 1.41" />
-                  <path d="m17.66 17.66 1.41 1.41" />
-                  <path d="M2 12h2" />
-                  <path d="M20 12h2" />
-                  <path d="m6.34 17.66-1.41 1.41" />
-                  <path d="m19.07 4.93-1.41 1.41" />
-                </svg>
+          {/* Brand Info (4 cols) */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[#245B45] text-white flex items-center justify-center">
+                <Sun className="w-5 h-5 text-[#E8B94B]" />
               </div>
-              <span className="font-sans text-base font-semibold tracking-widest text-white uppercase">
+              <span className="font-bold text-lg tracking-tight text-[#245B45] uppercase">
                 SOLAR ENERGY
               </span>
             </div>
 
-            <p className="text-sm text-neutral-300 font-light leading-relaxed max-w-sm">
-              Smarter solar solutions for a cleaner, brighter tomorrow. Engineered for architectural precision, thermal longevity, and effortless grid resilience.
+            <p className="text-xs text-[#737A74] leading-relaxed max-w-sm">
+              India's premier retail e-commerce destination for Tier-1 solar panels, smart inverters, lithium battery banks, and complete turnkey rooftop kits.
             </p>
 
-            {/* Newsletter Input for Phase 01 */}
-            <div className="space-y-2 pt-2">
-              <span className="text-[11px] font-mono tracking-widest uppercase text-neutral-400">
-                Solar Architecture Journal
-              </span>
-              <form onSubmit={(e) => e.preventDefault()} className="flex max-w-md">
-                <input
-                  type="email"
-                  placeholder="Enter your architectural office email"
-                  className="w-full bg-[#12151B] border border-white/10 rounded-l px-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400 transition-colors"
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 bg-amber-400 text-black hover:bg-amber-300 font-medium text-xs rounded-r transition-colors"
-                >
-                  Join
+            <div className="space-y-2 pt-2 text-xs text-[#252A27]">
+              <div className="flex items-start space-x-2.5">
+                <MapPin className="w-4 h-4 text-[#245B45] shrink-0 mt-0.5" />
+                <span>Experience Center: 44 Horizon Boulevard, Embassy Golf Links, Indiranagar, Bengaluru 560071</span>
+              </div>
+              <div className="flex items-center space-x-2.5">
+                <Phone className="w-4 h-4 text-[#245B45] shrink-0" />
+                <span className="font-mono font-medium">1800-209-7652 (Toll Free, Mon-Sat)</span>
+              </div>
+              <div className="flex items-center space-x-2.5">
+                <Mail className="w-4 h-4 text-[#245B45] shrink-0" />
+                <span className="font-mono">support@solarenergy.in</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Shop Hardware Links (2 cols) */}
+          <div className="lg:col-span-3 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#245B45] font-bold block">
+              Solar Equipment
+            </span>
+            <ul className="space-y-2 text-xs text-[#737A74]">
+              <li>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  Shop All Products
                 </button>
-              </form>
-            </div>
-          </div>
-
-          {/* Quick Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <span className="text-xs font-mono tracking-widest uppercase text-white font-medium block">
-              Navigation
-            </span>
-            <ul className="space-y-2.5 text-xs">
-              {NAV_LINKS.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="hover:text-amber-300 transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#categories" className="hover:text-amber-300 transition-colors">
-                  Product Catalog
-                </a>
               </li>
               <li>
-                <a href="#impact" className="hover:text-amber-300 transition-colors">
-                  Impact Metrics
-                </a>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  Mono PERC Solar Panels
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  N-Type TOPCon & Bifacial Panels
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  Hybrid MPPT Solar Inverters
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  Lithium LiFePO4 Battery Banks
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('shop')} className="hover:text-[#245B45] transition-colors">
+                  Complete Turnkey Solar Kits
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Solutions & Resources (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <span className="text-xs font-mono tracking-widest uppercase text-white font-medium block">
-              Hardware
+          {/* Customer Support & Schemes (2 cols) */}
+          <div className="lg:col-span-2 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#245B45] font-bold block">
+              Govt Subsidy & Help
             </span>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2 text-xs text-[#737A74]">
               <li>
-                <a href="#products" className="hover:text-amber-300 transition-colors">
-                  Monocrystalline Panels
-                </a>
+                <span className="text-[#245B45] font-medium">PM Surya Ghar Yojana</span>
               </li>
               <li>
-                <a href="#products" className="hover:text-amber-300 transition-colors">
-                  Hybrid Inverters
-                </a>
+                <span>ALMM Listed Models</span>
               </li>
               <li>
-                <a href="#products" className="hover:text-amber-300 transition-colors">
-                  LiFePO4 Storage
-                </a>
+                <span>State DISCOM Net Metering</span>
               </li>
               <li>
-                <a href="#products" className="hover:text-amber-300 transition-colors">
-                  Turnkey Solar Kits
-                </a>
+                <span>25-30 Year Warranty Claim</span>
               </li>
               <li>
-                <a href="#solutions" className="hover:text-amber-300 transition-colors">
-                  Architectural Guide
-                </a>
+                <span>Pan-India Transit Insurance</span>
+              </li>
+              <li>
+                <span>Order Tracking</span>
               </li>
             </ul>
           </div>
 
-          {/* Contact Placeholders (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <span className="text-xs font-mono tracking-widest uppercase text-white font-medium block">
-              Contact & Experience
+          {/* Newsletter / Bulletin (3 cols) */}
+          <div className="lg:col-span-3 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#245B45] font-bold block">
+              Solar Price Updates
             </span>
-            <div className="space-y-3 text-xs">
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>
-                  Experience Center: 44 Horizon Boulevard, Embassy Golf Links, Indiranagar, Bengaluru, KA 560071
-                </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href="tel:+918000492000" className="hover:text-white transition-colors">
-                  +91 (080) 4920 8000
-                </a>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href="mailto:concierge@solarenergy.in" className="hover:text-white transition-colors">
-                  concierge@solarenergy.in
-                </a>
-              </div>
-            </div>
-
-            {/* Social Icons */}
-            <div className="pt-3 flex items-center space-x-3">
-              <a
-                href="#footer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
+            <p className="text-xs text-[#737A74] leading-relaxed">
+              Subscribe to weekly price drops, DISCOM subsidy policy updates, and new high-efficiency panel launches.
+            </p>
+            <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed to solar equipment price updates!') }} className="space-y-2">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                required
+                className="w-full bg-[#F8F9F6] border border-[#E8EBE7] rounded-lg px-3 py-2 text-xs text-[#252A27] focus:outline-none focus:border-[#245B45]"
+              />
+              <button
+                type="submit"
+                className="w-full py-2 px-3 rounded-lg bg-[#245B45] hover:bg-[#1D4A38] text-white text-xs font-semibold tracking-wide transition-colors"
               >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="#footer"
-                aria-label="Instagram"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="#footer"
-                aria-label="Twitter"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="#footer"
-                aria-label="YouTube"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
-            </div>
+                Get Equipment Updates
+              </button>
+            </form>
           </div>
+
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">
-          <div className="flex flex-wrap items-center gap-6">
-            <span>© {new Date().getFullYear()} SOLAR ENERGY. All rights reserved to Anabhay Ventures.</span>
-            <span className="hidden md:inline">•</span>
-            <span className="hover:text-neutral-300 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-neutral-300 cursor-pointer">Terms of Service</span>
-            <span className="hover:text-neutral-300 cursor-pointer">30-Year Performance Warranty</span>
+        {/* Bottom Bar with Mandatory Anabhay Ventures Copyright */}
+        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#737A74] gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="font-medium text-[#252A27]">
+              © {new Date().getFullYear()} SOLAR ENERGY. All rights reserved to Anabhay Ventures.
+            </span>
+            <span className="hidden sm:inline">•</span>
+            <span>Privacy Policy</span>
+            <span>Terms of Sale</span>
+            <span>BIS Certified</span>
           </div>
 
           <button
             onClick={scrollToTop}
-            type="button"
-            className="flex items-center space-x-2 text-neutral-400 hover:text-amber-400 transition-colors"
+            className="flex items-center space-x-1.5 text-xs text-[#245B45] hover:text-[#1D4A38] font-medium"
           >
-            <span className="text-[11px] font-mono tracking-widest uppercase">Back to top</span>
-            <ArrowUp className="w-4 h-4" />
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
+
       </div>
     </footer>
   )
