@@ -56,7 +56,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Panels',
     subtitle: 'Mono PERC, Bifacial & N-Type TOPCon',
     description: 'High-efficiency Tier-1 solar modules from 400W to 600W with 25-30 year linear warranty.',
-    image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.pexels.com/photos/4254130/pexels-photo-4254130.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '24+ Models in Stock'
   },
   {
@@ -65,7 +65,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Inverters',
     subtitle: 'Hybrid, On-Grid & Pure Sine Wave',
     description: 'High-conversion MPPT inverters with smart WiFi telemetry, net-metering and zero grid lag.',
-    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.pexels.com/photos/4254139/pexels-photo-4254139.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '18+ Models in Stock'
   },
   {
@@ -74,7 +74,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Batteries',
     subtitle: 'Modular LiFePO4 & Solar Tubular',
     description: 'Long-life energy storage systems engineered for continuous night backup and blackout defense.',
-    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.pexels.com/photos/4254135/pexels-photo-4254135.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '12+ Models in Stock'
   },
   {
@@ -83,7 +83,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Kits',
     subtitle: 'Pre-Engineered 1kW to 10kW Packages',
     description: 'Ready-to-install rooftop bundles complete with panels, inverter, mounting rails and DC switchgear.',
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.pexels.com/photos/4254131/pexels-photo-4254131.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '8+ Turnkey Kits'
   },
   {
@@ -92,7 +92,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Accessories',
     subtitle: 'DC Cables, MC4, SPDs & Mounting',
     description: 'TUV-certified 4mm²/6mm² solar cables, IP68 connectors, lightning arresters and aluminum railings.',
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.pexels.com/photos/4254132/pexels-photo-4254132.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '35+ Components'
   }
 ]
@@ -127,7 +127,7 @@ export const REAL_INSTALLATIONS = [
     location: 'Indiranagar, Bengaluru',
     panels: '16x 545W Mono PERC',
     inverter: '10kW Hybrid Inverter',
-    image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1000&q=85',
+    image: 'https://images.pexels.com/photos/9810141/pexels-photo-9810141.jpeg?auto=compress&cs=tinysrgb&w=1000',
     savings: '₹9,800 monthly savings'
   },
   {
@@ -136,7 +136,7 @@ export const REAL_INSTALLATIONS = [
     location: 'Kochi, Kerala',
     panels: '10x 550W Bifacial Dual-Glass',
     inverter: '5kW On-Grid String Inverter',
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+    image: 'https://images.pexels.com/photos/4254140/pexels-photo-4254140.jpeg?auto=compress&cs=tinysrgb&w=1000',
     savings: '100% net-zero daytime power'
   },
   {
@@ -145,7 +145,7 @@ export const REAL_INSTALLATIONS = [
     location: 'Alibaug, Maharashtra',
     panels: '22x 545W Half-Cut Modules',
     inverter: '15kWh Lithium Energy Bank',
-    image: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=85',
+    image: 'https://images.pexels.com/photos/4254138/pexels-photo-4254138.jpeg?auto=compress&cs=tinysrgb&w=1000',
     savings: 'Zero blackout disruption'
   }
 ]

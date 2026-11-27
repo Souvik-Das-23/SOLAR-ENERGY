@@ -84,8 +84,8 @@ export default function Hero({ onNavigateShop }) {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden border border-[#E8EBE7] bg-[#FFFFFF] shadow-lg">
               <img
-                src="https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=85"
-                alt="Modern residential rooftop with solar panels installed in bright daylight"
+                src="https://images.pexels.com/photos/9875414/pexels-photo-9875414.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Modern residential terrace rooftop with solar panels installed in bright daylight"
                 className="w-full h-[380px] sm:h-[460px] object-cover object-center"
                 loading="eager"
               />

@@ -12,7 +12,7 @@ const DEFAULT_SAMPLE_ITEM = {
   category: 'Solar Panels',
   priceINR: 19499,
   originalPriceINR: 23999,
-  image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=85',
+  image: 'https://images.pexels.com/photos/4254130/pexels-photo-4254130.jpeg?auto=compress&cs=tinysrgb&w=800',
   specs: '545W Mono PERC Half-Cut | 21.4% Efficiency',
   configuredWattage: '545W',
   configuredVariant: 'Standard Obsidian Frame',

@@ -69,8 +69,8 @@ export default function BrandStatement() {
           >
             <motion.div style={{ y: imageY }} className="h-full w-full">
               <img
-                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1800&q=85"
-                alt="Golden sunrise illuminating solar energy infrastructure across open landscapes"
+                src="https://images.pexels.com/photos/12530460/pexels-photo-12530460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Solar panels installed on terrace rooftop generating clean energy under warm sunlight"
                 className="w-full h-[360px] sm:h-[480px] lg:h-[540px] object-cover object-center group-hover:scale-104 transition-transform duration-1000 ease-luxury"
                 loading="lazy"
               />
