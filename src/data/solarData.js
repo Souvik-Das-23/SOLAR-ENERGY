@@ -1,51 +1,63 @@
-// SOLAR ENERGY — Curated Data for Real Solar Retail Store
+// SOLAR ENERGY — Core Data Models & Constants
 
 export const NAV_LINKS = [
   { name: 'Home', href: 'home' },
   { name: 'Shop All', href: 'shop' },
-  { name: 'Solar Panels', href: 'panels', category: 'Solar Panels' },
-  { name: 'Inverters', href: 'inverters', category: 'Solar Inverters' },
-  { name: 'Batteries', href: 'batteries', category: 'Solar Batteries' },
-  { name: 'Accessories', href: 'accessories', category: 'Solar Accessories' },
-  { name: 'Contact', href: 'contact' },
+  { name: 'Solar Panels', href: 'shop', category: 'Solar Panels' },
+  { name: 'Inverters', href: 'shop', category: 'Solar Inverters' },
+  { name: 'Batteries', href: 'shop', category: 'Solar Batteries' },
+  { name: 'Accessories', href: 'shop', category: 'Solar Accessories' },
+  { name: 'Contact', href: 'contact' }
 ]
 
 export const POPULAR_BRANDS = [
   {
+    id: 'tata',
     name: 'Tata Power Solar',
-    tier: 'Tier-1 DCR & Non-DCR',
-    specialty: 'Mono PERC & TOPCon Modules',
-    badge: 'Govt. Approved'
+    tier: 'Tier-1 DCR Indian Manufacturer',
+    specialty: 'Mono PERC, Bifacial & Solar Roof Kits',
+    warranty: '25-Year Linear Warranty',
+    stats: '1.5GW+ Installed Pan-India'
   },
   {
+    id: 'waaree',
     name: 'Waaree Energies',
-    tier: 'Bifacial Specialist',
-    specialty: 'Dual-Glass 550W+ Modules',
-    badge: 'ALMM Listed'
+    tier: 'India Largest Solar Module Manufacturer',
+    specialty: 'N-Type TOPCon & Bifacial Glass-Glass',
+    warranty: '30-Year Performance Warranty',
+    stats: '12GW+ Global Manufacturing'
   },
   {
-    name: 'Luminous',
-    tier: 'Smart Inverter Leader',
-    specialty: 'Solar Hybrid PCUs & Tubular Banks',
-    badge: 'Popular Choice'
+    id: 'luminous',
+    name: 'Luminous Solar',
+    tier: 'Leading Indian Power Electronics Brand',
+    specialty: 'Hybrid Sine Wave Inverters & LiFePO4',
+    warranty: 'Smart Inbuilt MPPT Telemetry',
+    stats: 'Over 30M Indian Households'
   },
   {
+    id: 'utl',
     name: 'UTL Solar',
-    tier: 'rMPPT Technology',
-    specialty: 'Off-Grid & Hybrid Inverters',
-    badge: 'High Yield'
+    tier: 'Pioneer in rMPPT Solar Technology',
+    specialty: 'Gamma+ Inverters & Poly/Mono Modules',
+    warranty: 'Govt Subsidy Approved',
+    stats: '25+ Years Solar Innovation'
   },
   {
+    id: 'microtek',
     name: 'Microtek Solar',
-    tier: 'Power Protection',
-    specialty: 'Pure Sine Wave Inverters',
-    badge: 'Reliable'
+    tier: 'Trusted Power Brand in India',
+    specialty: 'High-Efficiency Grid-Tied Inverters',
+    warranty: 'BIS & MNRE Approved',
+    stats: 'Nationwide Service Network'
   },
   {
-    name: 'Havells Solar',
-    tier: 'Grid-Tied Systems',
-    specialty: 'Three-Phase On-Grid Solutions',
-    badge: 'Industrial Grade'
+    id: 'havells',
+    name: 'Havells Enviro',
+    tier: 'Premium Consumer Electrical Giant',
+    specialty: 'IP65 Solar Inverters & Rooftop Kits',
+    warranty: '10-Year Comprehensive Warranty',
+    stats: '500+ Cities Network'
   }
 ]
 
@@ -65,7 +77,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Inverters',
     subtitle: 'Hybrid, On-Grid & Pure Sine Wave',
     description: 'High-conversion MPPT inverters with smart WiFi telemetry, net-metering and zero grid lag.',
-    image: 'https://images.pexels.com/photos/4254139/pexels-photo-4254139.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254153/pexels-photo-4254153.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '18+ Models in Stock'
   },
   {
@@ -74,7 +86,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Batteries',
     subtitle: 'Modular LiFePO4 & Solar Tubular',
     description: 'Long-life energy storage systems engineered for continuous night backup and blackout defense.',
-    image: 'https://images.pexels.com/photos/4254135/pexels-photo-4254135.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254157/pexels-photo-4254157.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '12+ Models in Stock'
   },
   {
@@ -92,7 +104,7 @@ export const CATEGORIES = [
     categoryName: 'Solar Accessories',
     subtitle: 'DC Cables, MC4, SPDs & Mounting',
     description: 'TUV-certified 4mm²/6mm² solar cables, IP68 connectors, lightning arresters and aluminum railings.',
-    image: 'https://images.pexels.com/photos/4254132/pexels-photo-4254132.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254148/pexels-photo-4254148.jpeg?auto=compress&cs=tinysrgb&w=800',
     itemCount: '35+ Components'
   }
 ]
@@ -161,18 +173,36 @@ export const TESTIMONIALS = [
   },
   {
     id: 2,
-    quote: "As an electrical contractor installing rooftop solar across Pune, SOLAR ENERGY is our preferred distributor. Reliable ALMM paperwork, GST invoices, and authentic Waaree and Luminous hardware every single time.",
-    author: "Prashant G. Kulkarni",
-    location: "Kothrud, Pune",
-    system: "Registered Commercial Installer",
+    quote: "Got the ₹78,000 PM Surya Ghar subsidy directly in my bank account. Waaree bifacial panels generate 24 units/day on our terrace even on hazy afternoons in Pune. Extremely pleased.",
+    author: "Dr. Ananya Deshmukh",
+    location: "Aundh, Pune",
+    system: "5kW Rooftop Terrace Array",
     verified: true
   },
   {
     id: 3,
-    quote: "Our daytime cooling and production loads are virtually zero from the grid now. Electricity bills dropped from ₹14,000 to the fixed meter charge.",
-    author: "Meenakshi Sundaram",
-    location: "Coimbatore, Tamil Nadu",
-    system: "10kW Rooftop Array + Storage",
+    quote: "Installed a 10kW commercial rooftop system on our clinic in Jaipur. Electricity bill dropped from ₹24,000 to ₹1,800 per month. The hardware build quality is phenomenal.",
+    author: "Dr. Vikramaditya Rathore",
+    location: "C-Scheme, Jaipur",
+    system: "10kW Commercial Net-Metered Setup",
     verified: true
   }
 ]
+
+export const SOLUTIONS = [
+  {
+    id: 'homes',
+    title: 'Solar for Homes',
+    subtitle: 'Residential Terrace Power',
+    tagline: 'Silent, clean rooftop solar generation for independent living.',
+    image: 'https://images.pexels.com/photos/9875414/pexels-photo-9875414.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  },
+  {
+    id: 'businesses',
+    title: 'Solar for Businesses',
+    subtitle: 'Commercial Terrace Systems',
+    tagline: 'High-yield commercial rooftop solar arrays offsetting peak tariff costs.',
+    image: 'https://images.pexels.com/photos/12530460/pexels-photo-12530460.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  }
+]
+

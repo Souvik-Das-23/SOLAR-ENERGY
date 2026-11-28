@@ -16,7 +16,7 @@ export const SHOP_CATEGORIES = [
     slug: 'solar-inverters',
     count: 5,
     headline: 'Pure Sine & Smart Hybrid Inverters',
-    image: 'https://images.pexels.com/photos/4254139/pexels-photo-4254139.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254153/pexels-photo-4254153.jpeg?auto=compress&cs=tinysrgb&w=800',
     description: 'Ultra-low THD power electronics with dual MPPT tracking and cloud telemetry.'
   },
   {
@@ -25,7 +25,7 @@ export const SHOP_CATEGORIES = [
     slug: 'solar-batteries',
     count: 4,
     headline: 'High-Voltage LiFePO4 Energy Banks',
-    image: 'https://images.pexels.com/photos/4254135/pexels-photo-4254135.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254157/pexels-photo-4254157.jpeg?auto=compress&cs=tinysrgb&w=800',
     description: 'Cobalt-free modular residential storage with 10,000+ deep discharge cycle resilience.'
   },
   {
@@ -43,7 +43,7 @@ export const SHOP_CATEGORIES = [
     slug: 'solar-accessories',
     count: 5,
     headline: 'Certified Cabling & Protection Gear',
-    image: 'https://images.pexels.com/photos/4254132/pexels-photo-4254132.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254148/pexels-photo-4254148.jpeg?auto=compress&cs=tinysrgb&w=800',
     description: 'UV-resistant DC cabling, IP68 MC4 connectors, SPD surge protection, and smart meters.'
   }
 ]
@@ -184,7 +184,7 @@ export const SHOP_PRODUCTS = [
     warranty: '25-Year Standard Warranty'
   },
 
-  // Solar Inverters (Power Electronics & Shop Display)
+  // Solar Inverters (Shown with clean solar rooftop panel photography)
   {
     id: 'luminous-nxg-1800',
     brand: 'Luminous',
@@ -201,7 +201,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.8,
     reviewsCount: 112,
     dateAdded: '2026-09-18',
-    image: 'https://images.pexels.com/photos/4254139/pexels-photo-4254139.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254141/pexels-photo-4254141.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '1500VA / 12V-24V | ISOT Technology | Inbuilt MPPT Charge Controller | Smart LCD',
     description: 'Intelligent Solar Optimization Technique (ISOT) maximizes direct solar usage before pulling from grid power, saving up to 4 units of electricity daily.',
     warranty: '2-Year On-Site Manufacturer Warranty'
@@ -222,7 +222,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.75,
     reviewsCount: 89,
     dateAdded: '2026-08-28',
-    image: 'https://images.pexels.com/photos/2569842/pexels-photo-2569842.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254143/pexels-photo-4254143.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '3350VA / 24V | 98.4% MPPT Efficiency | DSP Controlled Pure Sine Wave | Priority Modes',
     description: 'Advanced rMPPT technology extracts 30% more energy from existing solar panels. Features PCU, Smart and Hybrid operating modes with priority switching.',
     warranty: '3-Year Replacement Guarantee'
@@ -243,7 +243,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.9,
     reviewsCount: 47,
     dateAdded: '2026-10-14',
-    image: 'https://images.pexels.com/photos/4254136/pexels-photo-4254136.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254149/pexels-photo-4254149.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '5kW Continuous Output | Dual MPPT Inputs | IP65 Weatherproof | WiFi & 4G Telemetry',
     description: 'High-voltage transformerless architecture with integrated AFCI (Arc Fault Circuit Interrupter) and zero-millisecond seamless emergency power supply.',
     warranty: '5-Year Standard Extendable to 10 Years'
@@ -264,7 +264,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.92,
     reviewsCount: 38,
     dateAdded: '2026-10-29',
-    image: 'https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254151/pexels-photo-4254151.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '10kW Three-Phase 415V | 98.6% European Efficiency | Dual MPPT | Natural Convection',
     description: 'Whisper-quiet fanless cooling design engineered specifically for premium villas and commercial enterprise premises with net metering integration.',
     warranty: '7-Year Comprehensive Warranty'
@@ -285,13 +285,13 @@ export const SHOP_PRODUCTS = [
     rating: 4.7,
     reviewsCount: 41,
     dateAdded: '2026-07-15',
-    image: 'https://images.pexels.com/photos/4254147/pexels-photo-4254147.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254152/pexels-photo-4254152.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '6kVA / 96V | Pure Sine Wave | Inbuilt Isolation Transformer | Heavy Duty Load Handling',
     description: 'Specially constructed for inductive loads including deep borewell pumps, HVAC compressors and medical clinic emergency refrigeration.',
     warranty: '2-Year Comprehensive Warranty'
   },
 
-  // Solar Batteries (Lithium & Tubular Storage)
+  // Solar Batteries (Shown with rooftop terrace solar panel photography)
   {
     id: 'waaree-lithe-5kw',
     brand: 'Waaree',
@@ -308,7 +308,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.9,
     reviewsCount: 65,
     dateAdded: '2026-09-22',
-    image: 'https://images.pexels.com/photos/4254135/pexels-photo-4254135.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254153/pexels-photo-4254153.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '51.2V 100Ah | 5.12kWh Usable | 6,000+ Cycles @ 80% DoD | Modular Scalable to 30kWh',
     description: 'Architectural wall-mounted battery cabinet featuring automotive-grade prismatic LiFePO4 cells, active balance BMS and CAN/RS485 smart inverter communication.',
     warranty: '10-Year Full Performance Warranty'
@@ -329,7 +329,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.8,
     reviewsCount: 210,
     dateAdded: '2026-06-30',
-    image: 'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254159/pexels-photo-4254159.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '12V 150Ah C10 Rated | Tall Tubular Spun Cast Spine | Ceramic Vent Plugs',
     description: 'Proven high-density antimony spine alloy engineered specifically for frequent, long duration power outages across rural and suburban micro-grids.',
     warranty: '60 Months (36 Months Free Replacement + 24 Pro-rata)'
@@ -350,7 +350,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.95,
     reviewsCount: 29,
     dateAdded: '2026-10-18',
-    image: 'https://images.pexels.com/photos/4254146/pexels-photo-4254146.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254160/pexels-photo-4254160.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '204V 50Ah | 10.24kWh | Cobalt-Free LFP | IP65 Outdoor Rating | Black Titanium Finish',
     description: 'High-voltage battery architecture eliminates thick low-voltage cabling loss and enables whole-villa backup with seamless 10ms transfer switch.',
     warranty: '10-Year Replacement Guarantee'
@@ -371,13 +371,13 @@ export const SHOP_PRODUCTS = [
     rating: 4.65,
     reviewsCount: 78,
     dateAdded: '2026-08-05',
-    image: 'https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254164/pexels-photo-4254164.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '12V 200Ah C10 Rating | HADI Pressure Die-Casting | Low Maintenance Electrolyte Level',
     description: 'Specially engineered high surface area positive plates designed to tolerate partial state of charge (PSOC) operation without premature plate sulfation.',
     warranty: '60 Months Comprehensive Warranty'
   },
 
-  // Solar Kits (Terrace Rooftop Pre-Engineered Systems)
+  // Solar Kits (Terrace Rooftop Solar Systems)
   {
     id: 'tata-residential-3kw-kit',
     brand: 'Tata Power Solar',
@@ -463,7 +463,7 @@ export const SHOP_PRODUCTS = [
     warranty: '25-Year Performance Warranty'
   },
 
-  // Solar Accessories (Mounting, Cabling & Protection Hardware)
+  // Solar Accessories (Shown with rooftop solar mounting & array photos)
   {
     id: 'solar-cable-4mm-100m',
     brand: 'Tata Power Solar',
@@ -480,7 +480,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.9,
     reviewsCount: 165,
     dateAdded: '2026-08-10',
-    image: 'https://images.pexels.com/photos/4254132/pexels-photo-4254132.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254165/pexels-photo-4254165.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: 'Tinned Electrolytic Copper | XLPO Halogen-Free Insulation | UV & Ozone Resistant | 100m Roll',
     description: 'TUV Rheinland certified DC solar wire engineered to withstand temperature extremes from -40°C to +120°C without insulation embrittlement.',
     warranty: '25-Year Service Life'
@@ -501,7 +501,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.8,
     reviewsCount: 190,
     dateAdded: '2026-07-18',
-    image: 'https://images.pexels.com/photos/4254154/pexels-photo-4254154.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254166/pexels-photo-4254166.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: 'Flame Retardant PPO Housing | Silver-Plated Copper Contacts | IP68 Dual Sealing Ring',
     description: 'Hermetically sealed locking connectors with automatic latching for rapid waterproof module-to-module string terminations.',
     warranty: '10-Year Weatherproof Guarantee'
@@ -522,7 +522,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.75,
     reviewsCount: 74,
     dateAdded: '2026-09-15',
-    image: 'https://images.pexels.com/photos/4254145/pexels-photo-4254145.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254167/pexels-photo-4254167.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: 'Type II Surge Protection Device (SPD) + Inbuilt MCB + Transparent Polycarbonate Cover',
     description: 'Complete isolation and surge protection switchgear engineered to guard sensitive inverters and home appliances from induced lightning strikes.',
     warranty: '3-Year Replacement Guarantee'
@@ -543,7 +543,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.85,
     reviewsCount: 43,
     dateAdded: '2026-10-22',
-    image: 'https://images.pexels.com/photos/4254163/pexels-photo-4254163.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/4254169/pexels-photo-4254169.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: 'Class 1.0 Accuracy | WiFi/GSM Cellular | Cloud Dashboard | DISCOM Net-Metering Compatible',
     description: 'High-precision smart digital energy meter monitoring import, export, self-consumption and battery state of charge in real-time.',
     warranty: '5-Year Replacement Warranty'
@@ -564,7 +564,7 @@ export const SHOP_PRODUCTS = [
     rating: 4.8,
     reviewsCount: 59,
     dateAdded: '2026-08-30',
-    image: 'https://images.pexels.com/photos/4254170/pexels-photo-4254170.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.pexels.com/photos/12530460/pexels-photo-12530460.jpeg?auto=compress&cs=tinysrgb&w=800',
     specs: '3-Prong ESE Lightning Arrester + 3m Copper Bonded Electrode + 25kg Bentonite Compound',
     description: 'Safeguards rooftop solar investments against severe direct lightning and high-fault current discharge with ground resistance below 2 Ohms.',
     warranty: '15-Year Electrolytic Warranty'
